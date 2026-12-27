@@ -32,11 +32,15 @@ On a stock unit, a track recorded again through OUT-IN comes back 1.7 dB louder.
 
 ## Tape tricks in a take
 
-On a stock unit, the recording follows the playing head: hold `4` (break), `5` (reverse) or `6` (chop) while you record, and the trick is lost. With the pack, **what you hear is what gets recorded**, whatever the input: the recording goes straight on while the playing head does the trick.
+On a stock unit, the recording follows the playing head: hold `4` (break), `5` (reverse) or `6` (chop), or turn the blue knob while you record, and what you heard is lost. With the pack, **the recording goes straight on, and what you hear is what gets recorded**, whatever the input.
 
-- When you release the keys, the tape resumes in time, with the recording. This applies to the three keys, only during a take.
-- With OUT-IN, the part just recorded is left out of the trick's sound, so that it does not double.
-- With the tape stopped, or playing without recording, everything is as stock.
+![A take during a reverse: the red clip goes on to the right while the head moves back](docs/images/take-goes-on.png)
+
+- The playing head goes where the trick takes it, and the two may drift apart. The red clip keeps growing at the tape's speed.
+- When you release the key, the tape resumes as it does without a take. With [tape tricks](https://github.com/Reverdy-Carrasco/tape-tricks) 2 or later, its settings apply here too: FREE, IN TIME or STOCK.
+- After STOP, the head stays where it is, which may not be the end of the clip.
+- With OUT-IN, the part the take has just recorded is not played back while the heads are apart, so that it does not double.
+- A take without tricks lines up with the tape as stock. So does `REC` with the blue knob, the tape stopped.
 
 ## Install
 
@@ -50,18 +54,19 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 3, 27 December 2026. Tested on a real OP-1 Field and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.**
+**Version 4, 27 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** Version 3, which brought the tape back in time after each trick, was tested on the unit.
 
 Checked in the emulator:
 
 - tape to tape, record level at its top: the level is kept within 0.02 dB, from the four sources;
 - the EQ does not change a MIXER take, and the master does not change an FX take;
 - drum sampler: the four sources record at the stock level;
-- break, reverse and chop in a take, alone, together and in quick succession: the take matches the unit's output as closely as a take without tricks;
-- the same with a loop, at another tape speed, with the tape playing backwards, and with an 8 second reverse;
+- break, reverse, chop and the blue knob in a take, alone, together and in quick succession: the take matches the unit's output;
+- the same with a loop, with an 8 second reverse, and with the settings of tape tricks on STOCK, FREE and IN TIME;
+- undo after such a take;
 - running alongside master mod, tape operations, tape tricks, radio settings, loopback, sidechain, 8 tracks and mictrig, also at the unit's own timing.
 
-Not checked: the synth sampler, undo after a take with tricks, an external clock, recording on tracks 5 to 8 of 8 tracks.
+Not checked: the synth sampler, an external clock, recording on tracks 5 to 8 of 8 tracks.
 
 ## How it works
 

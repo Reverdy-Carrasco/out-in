@@ -30,10 +30,14 @@ A sampler does not go through the tape. While one records (`0x11902e40` is not 0
 
 ## Two heads
 
-The firmware has one head (`0x11905a18`). Its recording stage, called once a block after the tape was read, works out from it how much to write, up to its own mark (`0x11905a30`). When a trick moves the head back, so does the recording.
+The firmware has one head (`0x11905a18`). Its recording stage, called once a block after the tape was read, works out from it how much to write, up to its own mark (`0x11905a30`). When something moves the head, the recording follows.
 
-While a trick is held in a take, the pack moves a second head at the tape's playing speed, loop included. It puts that head, its speed and its level in the firmware's words for the time of the stage's call, then puts the firmware's back. The rest of the recording is the firmware's own: the tape's cache, the clip, the fades.
+At the first trick, or the first push of the blue knob (`0x11905a40`, `0x11905a44`), the pack starts a second head where the first one stands. It moves at the tape's playing speed, loop included, until the take ends. The pack puts that head, its speed and its level in the firmware's words for the time of the stage's call, then puts the firmware's back. The rest of the recording is the firmware's own: the tape's cache, the clip, the fades.
 
-When the keys are up, the pack asks the firmware for a jump to the second head. The jump waits one block, so the pack asks for the place of the next one. Once the two heads meet, the firmware works alone again.
+The pack never moves the playing head. If it comes to run beside the second one again, within a frame and a half, the firmware works alone until the next move.
+
+Before the first move, the firmware works alone too: a take follows the tape's start and its changes of speed as stock. A take made with `REC` and the blue knob, the tape stopped (`0x848ce528` is 5), is left to it.
 
 With OUT-IN, the track being recorded is silenced through the base's tape gain (base 56 or later) while the playing head is over what the take has just laid.
+
+The pack offers the name `op1f_out_in_heads_1`. A pack that moves the tape can import it weakly, to know that a take no longer follows the head.

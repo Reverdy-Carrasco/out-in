@@ -23,9 +23,9 @@ On the tape, set the record level to its top: an untouched track keeps its level
 
 ## Tape tricks
 
-While you record, hold `4`, `5` or `6`
+While you record, hold `4`, `5` or `6`, or turn `blue`
 
-Break, reverse and chop are recorded as you hear them. When you release the key, the tape resumes in time.
+What you hear is recorded. The clip goes straight on, even when the head moves away from it.
 
 ## Good to know
 
