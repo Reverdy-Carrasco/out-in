@@ -1,6 +1,6 @@
 # How it works
 
-The pack changes ten places of the firmware, eight bytes each. The loader checks each place before changing it. Addresses are for the stock `os.ldr` 1.7.3, SHA-256 `d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec`.
+The pack changes eleven places of the firmware, eight bytes each. The loader checks each place before changing it. Addresses are for the stock `os.ldr` 1.7.3, SHA-256 `d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec`.
 
 Source: `out-in.cpp`, `heads.cpp`, `taps.s`.
 
@@ -11,6 +11,7 @@ Source: `out-in.cpp`, `heads.cpp`, `taps.s`.
 | `0x11a030b4` | Before the master: copies the block for FX, sets the level and measures it |
 | `0x11a031f0`, `0x11a031f8` | The OUT-IN source: copies the output for MASTER, then hands the copy to the firmware |
 | `0x11a07aa4` | The recording stage: lends it a head of its own while a trick is held |
+| `0x8c0c2e66` | The blue knob on the tape: as gentle in a take as in playback |
 | `0x8d516fc8`, `0x8d516fd4` | The input screen's level for OUT-IN |
 | `0x8d5170c4`, `0x8d5170d0` | The input screen's held peak for OUT-IN |
 

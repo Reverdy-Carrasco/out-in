@@ -1,7 +1,7 @@
 {
   "about": "Chooses where the input screen's OUT-IN source takes its sound: before the EQ, after it, after the master effect, or after the master as the firmware does. An untouched track recorded again keeps its level. During a recording, the tape's tricks and the blue knob are recorded as they are heard.",
   "name": "out-in",
-  "version": 4,
+  "version": 5,
   "interface": 1,
   "build": "build_r6_out_in",
   "sources": [

@@ -38,6 +38,7 @@ On a stock unit, the recording follows the playing head: hold `4` (break), `5` (
 
 - The playing head goes where the trick takes it, and the two may drift apart. The red clip keeps growing at the tape's speed.
 - When you release the key, the tape resumes as it does without a take. With [tape tricks](https://github.com/Reverdy-Carrasco/tape-tricks) 2 or later, its settings apply here too: FREE, IN TIME or STOCK.
+- The blue knob is as gentle in a take as in playback. On a stock unit, it speeds the tape up 16 times more, and slows it down twice as much.
 - After STOP, the head stays where it is, which may not be the end of the clip.
 - With OUT-IN, the part the take has just recorded is not played back while the heads are apart, so that it does not double.
 - A take without tricks lines up with the tape as stock. So does `REC` with the blue knob, the tape stopped.
@@ -54,7 +55,7 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 4, 27 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** Version 3, which brought the tape back in time after each trick, was tested on the unit.
+**Version 5, 28 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** Version 4, the same without the gentler blue knob, was tested on the unit.
 
 Checked in the emulator:
 
@@ -63,6 +64,7 @@ Checked in the emulator:
 - drum sampler: the four sources record at the stock level;
 - break, reverse, chop and the blue knob in a take, alone, together and in quick succession: the take matches the unit's output;
 - the same with a loop, with an 8 second reverse, and with the settings of tape tricks on STOCK, FREE and IN TIME;
+- the blue knob: the same speed in a take as in playback;
 - undo after such a take;
 - running alongside master mod, tape operations, tape tricks, radio settings, loopback, sidechain, 8 tracks and mictrig, also at the unit's own timing.
 

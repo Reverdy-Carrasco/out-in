@@ -43,6 +43,30 @@ op1f_oi_load_right:
     RTS;
 .size op1f_oi_load_right, .-op1f_oi_load_right
 
+/* The blue knob turned on the tape. The firmware softens the turn when the transport (R0) is 2, playing, and not when
+ * it is 1, recording. For a take that runs with the tape we answer 2. A take made by the knob itself, the tape
+ * stopped (state 5), keeps its 1. R0 is only compared; R1 and P1 are free here. */
+.global op1f_oi_knob
+.type op1f_oi_knob, STT_FUNC
+op1f_oi_knob:
+    P1.H = 0x1190;
+    P1.L = 0x5a04;
+    R0 = [P1];
+    CC = R0 == 1;
+    IF !CC JUMP .Lknob_done;
+    P1.H = 0x848c;
+    P1.L = 0xe528;
+    R1 = [P1];
+    CC = R1 == 2;
+    IF CC JUMP .Lknob_done;
+    R1 += -5;
+    CC = R1 == 0;
+    IF CC JUMP .Lknob_done;
+    R0 = 2;
+.Lknob_done:
+    RTS;
+.size op1f_oi_knob, .-op1f_oi_knob
+
 /* The way into the firmware's recording stage: its first instructions, which the loader copies here, and a jump. */
 .section .bss
 .balign 8

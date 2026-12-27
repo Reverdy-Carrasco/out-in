@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "The ten places out-in changes. No byte of the firmware stands in this file."
+  "The eleven places out-in changes. No byte of the firmware stands in this file."
  ],
  "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
  "stock_bytes": 2079016,
@@ -81,6 +81,13 @@
    "sum": "0x769fc4ae",
    "group": "out-in",
    "name": "The entry of the recording stage, called once a block."
+  },
+  {
+   "address": "0x8c0c2e66",
+   "length": 8,
+   "sum": "0x53a1060b",
+   "group": "out-in",
+   "name": "The blue knob on the tape: the load of the transport, which decides how gentle the knob is."
   }
  ],
  "image": [],
@@ -151,6 +158,12 @@
      "room": "op1f_oi_record_room",
      "copies": 8,
      "does": "Lends the stage a recording head of its own while a tape trick is held, then goes on through a trampoline."
+    },
+    {
+     "address": "0x8c0c2e66",
+     "form": "call",
+     "target": "op1f_oi_knob",
+     "does": "Answers playing for a take that runs with the tape, so that the knob is as gentle as in playback."
     }
    ]
   }
