@@ -1,4 +1,4 @@
-/* out-in: the three stubs that stand in the middle of the mix stage's code. */
+/* out-in: the three stubs that stand in the middle of the mix stage's code, and one trampoline. */
 .text
 .align 2
 
@@ -42,3 +42,12 @@ op1f_oi_load_right:
     P1.L = op1f_oi_copy_right;
     RTS;
 .size op1f_oi_load_right, .-op1f_oi_load_right
+
+/* The way into the firmware's recording stage: its first instructions, which the loader copies here, and a jump. */
+.section .bss
+.balign 8
+.global op1f_oi_record_room
+.type op1f_oi_record_room, STT_OBJECT
+op1f_oi_record_room:
+    .space 16
+.size op1f_oi_record_room, 16

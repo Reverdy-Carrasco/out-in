@@ -19,6 +19,7 @@ op1f_boot_table:
     .long 0x00000012, 0x8d516fd4, op1f_oi_level_right, 0xd235abde, 0    /* Gives the chosen point's level. */
     .long 0x00000012, 0x8d5170c4, op1f_oi_held_left, 0x38d1bb58, 0    /* Gives the chosen point's held peak. */
     .long 0x00000012, 0x8d5170d0, op1f_oi_held_right, 0xe7aa7b90, 0    /* Gives the chosen point's held peak. */
+    .long 0x00080013, 0x11a07aa4, op1f_oi_record, 0x769fc4ae, op1f_oi_record_room    /* Lends the stage a recording head of its own while a tape trick is held, then goes on through a trampoline. */
 .size op1f_boot_table, .-op1f_boot_table
 .global op1f_boot_table_end
 .type op1f_boot_table_end, STT_OBJECT

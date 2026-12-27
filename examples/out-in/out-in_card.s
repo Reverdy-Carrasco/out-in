@@ -21,10 +21,10 @@ op1f_card_out_in_level:
 .global op1f_card_out_in
 .type op1f_card_out_in, STT_OBJECT
 op1f_card_out_in:
-    .long 0x44524143, 64, 6, 2
+    .long 0x44524143, 64, 6, 3
     .ascii "out-in"
     .fill 10, 1, 0
-    .long 0
+    .long out_in_frame
     .long 0
     .long 0
     .long 0

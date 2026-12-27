@@ -1,4 +1,5 @@
 {"changes": [
+  {"version": 3, "date": "2026-12-27", "items": ["Break, reverse and chop are recorded as you hear them during a take."]},
   {"version": 2, "date": "2026-12-27", "items": ["New name: out-in. The setting is now called SOURCE.", "A track recorded again keeps its level, from any source."]},
   {"version": 1, "date": "2026-12-27", "items": ["Choose what OUT-IN records: MIXER, EQ, FX or MASTER."]}
 ]}

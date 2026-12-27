@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "The nine places out-in changes. No byte of the firmware stands in this file."
+  "The ten places out-in changes. No byte of the firmware stands in this file."
  ],
  "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
  "stock_bytes": 2079016,
@@ -74,6 +74,13 @@
    "sum": "0xe7aa7b90",
    "group": "out-in",
    "name": "The input screen's held peak for OUT-IN: the right side's."
+  },
+  {
+   "address": "0x11a07aa4",
+   "length": 8,
+   "sum": "0x769fc4ae",
+   "group": "out-in",
+   "name": "The entry of the recording stage, called once a block."
   }
  ],
  "image": [],
@@ -136,6 +143,14 @@
      "form": "call",
      "target": "op1f_oi_held_right",
      "does": "Gives the chosen point's held peak."
+    },
+    {
+     "address": "0x11a07aa4",
+     "form": "jump",
+     "target": "op1f_oi_record",
+     "room": "op1f_oi_record_room",
+     "copies": 8,
+     "does": "Lends the stage a recording head of its own while a tape trick is held, then goes on through a trampoline."
     }
    ]
   }

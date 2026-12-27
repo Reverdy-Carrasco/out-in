@@ -1,6 +1,6 @@
 # out-in
 
-An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3): choose where the input screen's **OUT-IN** source takes its sound, and resample the tape onto itself without changing its level.
+An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3): choose where the input screen's **OUT-IN** source takes its sound, and resample the tape onto itself without changing its level, tape tricks included.
 
 | Default | Another source |
 |---|---|
@@ -30,6 +30,14 @@ On a stock unit, a track recorded again through OUT-IN comes back 1.7 dB louder.
 - In a sampler, every source records at the stock level of OUT-IN.
 - The metronome is added after the master: only MASTER records it.
 
+## Tape tricks in a take
+
+On a stock unit, the recording follows the playing head: hold `4` (break), `5` (reverse) or `6` (chop) while you record, and the trick is lost. With the pack, **what you hear is what gets recorded**, whatever the input: the recording goes straight on while the playing head does the trick.
+
+- When you release the keys, the tape resumes in time, with the recording. This applies to the three keys, only during a take.
+- With OUT-IN, the part just recorded is left out of the trick's sound, so that it does not double.
+- With the tape stopped, or playing without recording, everything is as stock.
+
 ## Install
 
 The pack needs open-field's base 32 or later (`base.pack`).
@@ -42,17 +50,18 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 2, 27 December 2026. Tested on a real OP-1 Field and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.** Version 1, named resampling, had no level correction.
+**Version 3, 27 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** Version 2, without the tape tricks, was tested on the unit.
 
 Checked in the emulator:
 
 - tape to tape, record level at its top: the level is kept within 0.02 dB, from the four sources;
 - the EQ does not change a MIXER take, and the master does not change an FX take;
 - drum sampler: the four sources record at the stock level;
-- the unit's output is identical with and without the pack;
+- break, reverse and chop in a take, alone, together and in quick succession: the take matches the unit's output as closely as a take without tricks;
+- the same with a loop, at another tape speed, with the tape playing backwards, and with an 8 second reverse;
 - running alongside master mod, tape operations, tape tricks, radio settings, loopback, sidechain, 8 tracks and mictrig, also at the unit's own timing.
 
-Not checked: the synth sampler.
+Not checked: the synth sampler, undo after a take with tricks, an external clock, recording on tracks 5 to 8 of 8 tracks.
 
 ## How it works
 

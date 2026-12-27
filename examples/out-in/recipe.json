@@ -1,11 +1,12 @@
 {
-  "about": "Chooses where the input screen's OUT-IN source takes its sound: before the EQ, after it, after the master effect, or after the master as the firmware does. An untouched track recorded again keeps its level.",
+  "about": "Chooses where the input screen's OUT-IN source takes its sound: before the EQ, after it, after the master effect, or after the master as the firmware does. An untouched track recorded again keeps its level. During a recording, break, reverse and chop are recorded as they are heard.",
   "name": "out-in",
-  "version": 2,
+  "version": 3,
   "interface": 1,
   "build": "build_r6_out_in",
   "sources": [
     "examples/out-in/out-in.cpp",
+    "examples/out-in/heads.cpp",
     "examples/out-in/taps.s",
     "examples/out-in/out-in_card.s",
     "examples/out-in/out-in_table.s"
@@ -20,7 +21,7 @@
   "path": null,
   "card": {
     "level": 6,
-    "frame": null,
+    "frame": "out_in_frame",
     "pick": null,
     "pictures": false,
     "input": null,

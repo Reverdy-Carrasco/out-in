@@ -1,6 +1,6 @@
 # out-in
 
-Choose what OUT-IN records, and resample the tape onto itself without changing its level.
+Choose what OUT-IN records, resample the tape onto itself without changing its level, and record your tape tricks.
 
 ![The setting: SOURCE on MIXER](docs/images/menu-mixer.png)
 
@@ -20,6 +20,12 @@ Pick PACKS, then OUT-IN, and turn `red`. Your choice is kept after a restart.
 `shift` + `input` then turn `blue` to OUT-IN
 
 On the tape, set the record level to its top: an untouched track keeps its level.
+
+## Tape tricks
+
+While you record, hold `4`, `5` or `6`
+
+Break, reverse and chop are recorded as you hear them. When you release the key, the tape resumes in time.
 
 ## Good to know
 
