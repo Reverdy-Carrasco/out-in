@@ -1,0 +1,143 @@
+{
+ "schema": 2,
+ "id": "op1f-1.7.3-out-in",
+ "device": "OP-1 Field",
+ "firmware_version": "1.7.3+0",
+ "cpu": "bf703",
+ "about": [
+  "The nine places out-in changes. No byte of the firmware stands in this file."
+ ],
+ "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
+ "stock_bytes": 2079016,
+ "module_base": "0x8d2e4234",
+ "reserved_bytes": 2097152,
+ "patches": [
+  {
+   "address": "0x11a02d76",
+   "length": 8,
+   "sum": "0x19dc9157",
+   "group": "out-in",
+   "name": "The mix stage: the call that names the EQ, once the sums are complete."
+  },
+  {
+   "address": "0x11a02d92",
+   "length": 8,
+   "sum": "0xfbfe1639",
+   "group": "out-in",
+   "name": "The mix stage, just after the EQ: the load of the time record's address."
+  },
+  {
+   "address": "0x11a030b4",
+   "length": 8,
+   "sum": "0x0af3cdab",
+   "group": "out-in",
+   "name": "The mix stage, just before the master: the call that names it."
+  },
+  {
+   "address": "0x11a031f0",
+   "length": 8,
+   "sum": "0x2c3b7e52",
+   "group": "out-in",
+   "name": "The OUT-IN source: the load of the output's left block."
+  },
+  {
+   "address": "0x11a031f8",
+   "length": 8,
+   "sum": "0x4d89ea0b",
+   "group": "out-in",
+   "name": "The OUT-IN source: the load of the output's right block."
+  },
+  {
+   "address": "0x8d516fc8",
+   "length": 8,
+   "sum": "0x36689c15",
+   "group": "out-in",
+   "name": "The input screen's level for OUT-IN: the left side's."
+  },
+  {
+   "address": "0x8d516fd4",
+   "length": 8,
+   "sum": "0xd235abde",
+   "group": "out-in",
+   "name": "The input screen's level for OUT-IN: the right side's."
+  },
+  {
+   "address": "0x8d5170c4",
+   "length": 8,
+   "sum": "0x38d1bb58",
+   "group": "out-in",
+   "name": "The input screen's held peak for OUT-IN: the left side's."
+  },
+  {
+   "address": "0x8d5170d0",
+   "length": 8,
+   "sum": "0xe7aa7b90",
+   "group": "out-in",
+   "name": "The input screen's held peak for OUT-IN: the right side's."
+  }
+ ],
+ "image": [],
+ "tables": [
+  {
+   "file": "examples/out-in/out-in_table.s",
+   "part": "out-in",
+   "symbol": "op1f_boot_table",
+   "entries": [
+    {
+     "address": "0x11a02d76",
+     "form": "call",
+     "target": "op1f_oi_mixer",
+     "does": "Keeps the sums for MIXER, then makes the call."
+    },
+    {
+     "address": "0x11a02d92",
+     "form": "call",
+     "target": "op1f_oi_after_eq",
+     "does": "Keeps the sums for EQ, then makes the load."
+    },
+    {
+     "address": "0x11a030b4",
+     "form": "call",
+     "target": "op1f_oi_fx",
+     "does": "Finishes the copy for MIXER, EQ and FX and measures it, then makes the call."
+    },
+    {
+     "address": "0x11a031f0",
+     "form": "call",
+     "target": "op1f_oi_load_left",
+     "does": "Makes MASTER's copy, then loads the copy's left block."
+    },
+    {
+     "address": "0x11a031f8",
+     "form": "call",
+     "target": "op1f_oi_load_right",
+     "does": "Loads the copy's right block."
+    },
+    {
+     "address": "0x8d516fc8",
+     "form": "call",
+     "target": "op1f_oi_level_left",
+     "does": "Gives the chosen point's level."
+    },
+    {
+     "address": "0x8d516fd4",
+     "form": "call",
+     "target": "op1f_oi_level_right",
+     "does": "Gives the chosen point's level."
+    },
+    {
+     "address": "0x8d5170c4",
+     "form": "call",
+     "target": "op1f_oi_held_left",
+     "does": "Gives the chosen point's held peak."
+    },
+    {
+     "address": "0x8d5170d0",
+     "form": "call",
+     "target": "op1f_oi_held_right",
+     "does": "Gives the chosen point's held peak."
+    }
+   ]
+  }
+ ]
+}
