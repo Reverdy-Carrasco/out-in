@@ -42,3 +42,14 @@ Before the first move, the firmware works alone too: a take follows the tape's s
 With OUT-IN, the track being recorded is silenced through the base's tape gain (base 56 or later) while the playing head is over what the take has just laid.
 
 The pack offers the name `op1f_out_in_heads_1`. A pack that moves the tape can import it weakly, to know that a take no longer follows the head.
+
+## A take that replaces its track (version 6)
+
+The firmware adds a recording to the very memory the track is played from. For a take from OUT-IN, `over.cpp` keeps the two apart:
+
+- The recording stage's loop hands each frame and its place on the tape to a queue of 3 seconds, in place of adding it.
+- The tape's service, in the background, writes the queue over the track on the storage, a piece of 16,384 frames at a time.
+- Until the take ends, that service loads the track from where its pieces stood before. The firmware keeps them for its undo.
+- At the end the rest is written and the track is loaded again.
+
+The pack asks the base for 1.25 MiB of working memory. Without it, or on tracks 5 to 8 of another pack, a take is added as stock.

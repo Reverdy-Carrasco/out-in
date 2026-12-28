@@ -14,13 +14,13 @@
 // The firmware's recording stage takes all it needs from a few words of the tape's: we put ours there for the time of
 // its call, once a block, on the audio thread, and put the firmware's back. No other thread runs in between.
 //
-// With OUT-IN, what the take has just laid on its track is not played back while the heads are apart: it is a copy of
-// the other tracks, which would be heard, and recorded, twice.
+// A take from OUT-IN goes beside its track (over.cpp), which is played as it was. Where it cannot, on tracks 5 to 8 of
+// another pack or without the memory, what it has just laid on its track is not played back while the heads are
+// apart: it is a copy of what is heard, which would be heard, and recorded, twice.
 
 #include "build_r6e_card.h"
+#include "over.h"
 
-typedef int i32;
-typedef unsigned int u32;
 typedef unsigned char u8;
 typedef short i16;
 
@@ -133,9 +133,7 @@ static void lay(i32 speed) {
     laid = more < LAST_PLACE ? more : LAST_PLACE;
 }
 
-// In place of the firmware's recording stage, once a block, after the block was read and heard.
-extern "C" void record_stage(i32* left, i32* right) asm("op1f_oi_record");
-extern "C" void record_stage(i32* left, i32* right) {
+static void with_our_head(i32* left, i32* right) {
     const StageFn stock = (StageFn)(void*)record_room;
     const bool takes = TRANSPORT == RECORDING;
 
@@ -201,11 +199,20 @@ extern "C" void record_stage(i32* left, i32* right) {
     if (!takes) apart = running = false;                    // the take's last block; the playing head stays where it is
 }
 
+// In place of the firmware's recording stage, once a block, after the block was read and heard.
+extern "C" void record_stage(i32* left, i32* right) asm("op1f_oi_record");
+extern "C" void record_stage(i32* left, i32* right) {
+    if (!TAKE_RUNS && TRANSPORT == RECORDING && INPUT_SWITCH == OUT_IN && TAPE_STATE != BY_KNOB) over_begin();
+    over_block();
+    with_our_head(left, right);
+    if (!TAKE_RUNS) over_end();
+}
+
 // The base's tape gain: just before the tape is read. The playing head stands `behind` frames before the recording
 // one; what lies there was laid by this take if the take is as long. After a whole loop, half a loop behind or more
 // is ahead: there the head hears the pass before, as in any overdub.
 static void leave_out_the_take(int* gains) {
-    if (!apart || INPUT_SWITCH != OUT_IN) return;
+    if (!apart || op1f_oi_over != 0 || INPUT_SWITCH != OUT_IN) return;
     const u32 track = (u32)TRACK;
     if (track >= 8) return;
     const i32 at = (i32)(HEAD >> 6), to = (i32)(place >> 6), length = LOOP_OUT - LOOP_IN;
@@ -219,7 +226,20 @@ static void leave_out_the_take(int* gains) {
 
 extern "C" void out_in_frame(const Op1fFrame* now) OP1F_NAMED("out_in_frame");
 extern "C" void out_in_frame(const Op1fFrame* now) {
-    static bool joined;
+    static bool joined, given;
+    static u32 lost, failed;
+    if (!given) {
+        void* const memory = op1f_memory(&op1f_card_out_in, 1);
+        if (memory != 0) {
+            over_room(memory);
+            given = true;
+        }
+    }
+    if (lost != over_lost() || failed != over_failed()) {
+        lost = over_lost();
+        failed = over_failed();
+        op1f_log(2, "out-in", 1, "%u frames of a take lost, %u writes failed", lost, failed);
+    }
     if (!joined && &op1f_tape_gain_join != 0) joined = op1f_tape_gain_join(&op1f_card_out_in, leave_out_the_take) != 0;
     (void)now;
 }

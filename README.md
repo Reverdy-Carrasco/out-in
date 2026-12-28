@@ -40,12 +40,21 @@ On a stock unit, the recording follows the playing head: hold `4` (break), `5` (
 - When you release the key, the tape resumes as it does without a take. With [tape tricks](https://github.com/Reverdy-Carrasco/tape-tricks) 2 or later, its settings apply here too: FREE, IN TIME or STOCK.
 - The blue knob is as gentle in a take as in playback. On a stock unit, it speeds the tape up 16 times more, and slows it down twice as much.
 - After STOP, the head stays where it is, which may not be the end of the clip.
-- With OUT-IN, the part the take has just recorded is not played back while the heads are apart, so that it does not double.
 - A take without tricks lines up with the tape as stock. So does `REC` with the blue knob, the tape stopped.
+
+## Resample over a track
+
+On a stock unit, a take is added to what its track holds. With the pack, **a take from OUT-IN replaces it**, so you can resample a track onto itself.
+
+- The track plays its old sound until the take ends, tape tricks included. Then it plays the take.
+- In a loop, each pass replaces the one before.
+- Where the take starts or stops in the middle of a sound, 3 ms blend the two.
+- Undo brings the old sound back.
+- The other inputs still add to the track, as stock. So does `REC` with the blue knob, the tape stopped.
 
 ## Install
 
-The pack needs open-field's base 32 or later (`base.pack`).
+The pack needs open-field's base 41 or later (`base.pack`).
 
 1. Remove `resampling.pack` if you have it: it is the first version of this pack.
 2. Copy [`out/out-in.pack`](out/out-in.pack) into `user/pk/`.
@@ -55,7 +64,7 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 5, 28 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** Version 4, the same without the gentler blue knob, was tested on the unit.
+**Version 6, 28 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** Version 5, without the replacing takes, was tested on the unit.
 
 Checked in the emulator:
 
@@ -65,7 +74,9 @@ Checked in the emulator:
 - break, reverse, chop and the blue knob in a take, alone, together and in quick succession: the take matches the unit's output;
 - the same with a loop, with an 8 second reverse, and with the settings of tape tricks on STOCK, FREE and IN TIME;
 - the blue knob: the same speed in a take as in playback;
-- undo after such a take;
+- a take over a full track, with the same tricks, in a loop and at the unit's own timing: it matches the unit's output, and the track plays its old sound meanwhile;
+- undo after such a take: the old sound is back, bit for bit;
+- another input still leaves what the track holds;
 - running alongside master mod, tape operations, tape tricks, radio settings, loopback, sidechain, 8 tracks and mictrig, also at the unit's own timing.
 
 Not checked: the synth sampler, an external clock, recording on tracks 5 to 8 of 8 tracks.

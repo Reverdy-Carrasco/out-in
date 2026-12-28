@@ -1,4 +1,5 @@
 {"changes": [
+  {"version": 6, "date": "2026-12-28", "items": ["A take from OUT-IN replaces what its track holds, which plays on until the take ends."]},
   {"version": 5, "date": "2026-12-28", "items": ["While you record, the blue knob is as gentle as in playback."]},
   {"version": 4, "date": "2026-12-27", "items": ["A take goes straight on, whatever moves the head: the tape resumes after a trick as it does without a take.", "The blue knob is recorded as you hear it too."]},
   {"version": 3, "date": "2026-12-27", "items": ["Break, reverse and chop are recorded as you hear them during a take."]},

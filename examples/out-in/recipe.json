@@ -1,12 +1,13 @@
 {
-  "about": "Chooses where the input screen's OUT-IN source takes its sound: before the EQ, after it, after the master effect, or after the master as the firmware does. An untouched track recorded again keeps its level. During a recording, the tape's tricks and the blue knob are recorded as they are heard.",
+  "about": "Chooses where the input screen's OUT-IN source takes its sound: before the EQ, after it, after the master effect, or after the master as the firmware does. An untouched track recorded again keeps its level. During a recording, the tape's tricks and the blue knob are recorded as they are heard. A take from OUT-IN replaces what its track held, which plays on until the take ends.",
   "name": "out-in",
-  "version": 5,
+  "version": 6,
   "interface": 1,
   "build": "build_r6_out_in",
   "sources": [
     "examples/out-in/out-in.cpp",
     "examples/out-in/heads.cpp",
+    "examples/out-in/over.cpp",
     "examples/out-in/taps.s",
     "examples/out-in/out-in_card.s",
     "examples/out-in/out-in_table.s"
@@ -46,6 +47,12 @@
             "category": "packs"
           }
         ]
+      },
+      {
+        "kind": "memory",
+        "name": "out-in",
+        "bytes": 1310720,
+        "align": 32
       }
     ]
   }

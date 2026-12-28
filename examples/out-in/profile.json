@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "The eleven places out-in changes. No byte of the firmware stands in this file."
+  "The fifteen places out-in changes. No byte of the firmware stands in this file."
  ],
  "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
  "stock_bytes": 2079016,
@@ -88,6 +88,34 @@
    "sum": "0x53a1060b",
    "group": "out-in",
    "name": "The blue knob on the tape: the load of the transport, which decides how gentle the knob is."
+  },
+  {
+   "address": "0x11a07ef4",
+   "length": 8,
+   "sum": "0xc4f5667f",
+   "group": "out-in",
+   "name": "The recording stage: the call that asks for a piece of the tape in memory."
+  },
+  {
+   "address": "0x11a07d5c",
+   "length": 8,
+   "sum": "0x2a3beb4e",
+   "group": "out-in",
+   "name": "The recording stage's loop: the start of one frame."
+  },
+  {
+   "address": "0x8f01f6f8",
+   "length": 8,
+   "sum": "0x5e5135c6",
+   "group": "out-in",
+   "name": "The tape's service: the loads before its own work."
+  },
+  {
+   "address": "0x8fc21c14",
+   "length": 8,
+   "sum": "0x837565a6",
+   "group": "out-in",
+   "name": "The tape's read: just after it asked where a piece lies."
   }
  ],
  "image": [],
@@ -164,6 +192,32 @@
      "form": "call",
      "target": "op1f_oi_knob",
      "does": "Answers playing for a take that runs with the tape, so that the knob is as gentle as in playback."
+    },
+    {
+     "address": "0x11a07ef4",
+     "form": "call",
+     "target": "op1f_oi_piece",
+     "does": "For a take from OUT-IN, answers a piece of its own; else makes the call."
+    },
+    {
+     "address": "0x11a07d5c",
+     "form": "jump",
+     "target": "op1f_oi_frame",
+     "room": "op1f_oi_frame_room",
+     "copies": 8,
+     "does": "For a take from OUT-IN, keeps the frame aside; else goes on through a trampoline."
+    },
+    {
+     "address": "0x8f01f6f8",
+     "form": "call",
+     "target": "op1f_oi_service",
+     "does": "Writes the frames kept aside over the track, then makes the loads."
+    },
+    {
+     "address": "0x8fc21c14",
+     "form": "call",
+     "target": "op1f_oi_where",
+     "does": "During a take from OUT-IN, answers where the track's piece lay before it, then makes the load."
     }
    ]
   }

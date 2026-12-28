@@ -67,6 +67,100 @@ op1f_oi_knob:
     RTS;
 .size op1f_oi_knob, .-op1f_oi_knob
 
+/* The recording stage asks for the piece of the tape that holds frame R0. For a take that goes beside its track it gets
+ * a piece of ours, of which it reads the first frame only. */
+.global op1f_oi_piece
+.type op1f_oi_piece, STT_FUNC
+op1f_oi_piece:
+    P1.H = _op1f_oi_over;
+    P1.L = _op1f_oi_over;
+    R3 = [P1];
+    CC = R3 == 0;
+    IF CC JUMP .Lpiece_stock;
+    P1.H = _op1f_oi_slot;
+    P1.L = _op1f_oi_slot;
+    R3 = R0 >> 14;
+    W[P1 + 6] = R3;
+    R3 <<= 14;
+    [P1 + 12] = R3;
+    R0 = P1;
+    RTS;
+.Lpiece_stock:
+    P1.H = 0x8fc2;
+    P1.L = 0x1524;
+    JUMP (P1);
+.size op1f_oi_piece, .-op1f_oi_piece
+
+/* The recording stage's loop, one frame: P3 its samples, P5 the step to the next, P4 + 20 the piece, R6 the frame in it.
+ * Beside the track, the frame is kept and the loop goes on after its own write. */
+.global op1f_oi_frame
+.type op1f_oi_frame, STT_FUNC
+op1f_oi_frame:
+    P0.H = _op1f_oi_over;
+    P0.L = _op1f_oi_over;
+    R0 = [P0];
+    CC = R0 == 0;
+    IF !CC JUMP .Lframe_keep;
+    P0.H = op1f_oi_frame_room;
+    P0.L = op1f_oi_frame_room;
+    JUMP (P0);
+.Lframe_keep:
+    R4 = R7;
+    P0 = [P4 + 20];
+    R0 = [P3++];
+    R1 = [P3 ++ P5];
+    R2 = [P0 + 12];
+    R2 = R2 + R6;
+    CALL _op1f_oi_keep;
+    R6 += 1;
+    P0.H = 0x11a0;
+    P0.L = 0x7d92;
+    JUMP (P0);
+.size op1f_oi_frame, .-op1f_oi_frame
+
+/* The tape's service, its lock held and a tape open: ours first, then the three loads that stood here. R6: write all. */
+.global op1f_oi_service
+.type op1f_oi_service, STT_FUNC
+op1f_oi_service:
+    [--SP] = RETS;
+    SP += -12;
+    R0 = R6;
+    CALL _op1f_oi_serve;
+    SP += 12;
+    RETS = [SP++];
+    P1.H = 0x84c6;
+    P1.L = 0x2214;
+    R0 = R6;
+    R1 = [P1 + 12];
+    R2 = [P1 + 16];
+    RTS;
+.size op1f_oi_service, .-op1f_oi_service
+
+/* The tape's read has just asked where a piece of a track lies (R0). R6 is the byte it reads from, SP + 52 the track.
+ * For the track a take replaces, the answer is where the piece lay before the take. R1 to R3 and P1 are free. */
+.global op1f_oi_where
+.type op1f_oi_where, STT_FUNC
+op1f_oi_where:
+    P1.H = _op1f_oi_before_track;
+    P1.L = _op1f_oi_before_track;
+    R1 = [P1];
+    R2 = [SP + 52];
+    CC = R1 == R2;
+    IF !CC JUMP .Lwhere_done;
+    P1.H = _op1f_oi_before;
+    P1.L = _op1f_oi_before;
+    R1 = [P1];
+    R2 = R6 >> 17;
+    R2 <<= 1;
+    R1 = R1 + R2;
+    P1 = R1;
+    R0 = W[P1] (Z);
+.Lwhere_done:
+    R2.H = 1;
+    R2.L = 0xffff;
+    RTS;
+.size op1f_oi_where, .-op1f_oi_where
+
 /* The way into the firmware's recording stage: its first instructions, which the loader copies here, and a jump. */
 .section .bss
 .balign 8
@@ -75,3 +169,11 @@ op1f_oi_knob:
 op1f_oi_record_room:
     .space 16
 .size op1f_oi_record_room, 16
+
+/* The recording stage's loop, as the firmware has it. */
+.balign 8
+.global op1f_oi_frame_room
+.type op1f_oi_frame_room, STT_OBJECT
+op1f_oi_frame_room:
+    .space 16
+.size op1f_oi_frame_room, 16

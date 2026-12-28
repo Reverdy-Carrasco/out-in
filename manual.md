@@ -21,6 +21,10 @@ Pick PACKS, then OUT-IN, and turn `red`. Your choice is kept after a restart.
 
 On the tape, set the record level to its top: an untouched track keeps its level.
 
+## Resample over a track
+
+With OUT-IN, a take replaces what its track holds. The track plays its old sound until you stop.
+
 ## Tape tricks
 
 While you record, hold `4`, `5` or `6`, or turn `blue`
