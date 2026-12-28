@@ -72,7 +72,7 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 Checked in the emulator:
 
-- another tape loaded during a take: its sound and its levels stay as they were (checked in the emulator only);
+- another tape loaded during a take: its sound and its levels stay as they were (the tape change was tried on the unit too, on a stretch without levels);
 - tape to tape, record level at its top: the level is kept within 0.02 dB, from the four sources;
 - the EQ does not change a MIXER take, and the master does not change an FX take;
 - drum sampler: the four sources record at the stock level;
