@@ -1,6 +1,6 @@
 # out-in
 
-Choose what OUT-IN records, resample the tape onto itself without changing its level, and record your tape tricks.
+Choose what OUT-IN records, and resample the tape onto itself: at the same level, over the track that plays, tape tricks included.
 
 ![The setting: SOURCE on MIXER](docs/images/menu-mixer.png)
 
@@ -19,11 +19,17 @@ Pick PACKS, then OUT-IN, and turn `red`. Your choice is kept after a restart.
 
 `shift` + `input` then turn `blue` to OUT-IN
 
+![The input screen on OUT-IN](docs/images/input-out-in.png)
+
 On the tape, set the record level to its top: an untouched track keeps its level.
 
 ## Resample over a track
 
-With OUT-IN, a take replaces what its track holds. The track plays its old sound until you stop.
+With OUT-IN, a take replaces what its track holds. The track plays its old sound until you stop, then it plays the take.
+
+![A take over a full track: the red clip replaces the blue one](docs/images/take-over-track.png)
+
+Undo brings the old sound back. The other inputs still add to the track.
 
 ## Tape tricks
 

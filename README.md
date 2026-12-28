@@ -1,6 +1,6 @@
 # out-in
 
-An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3): choose where the input screen's **OUT-IN** source takes its sound, and resample the tape onto itself without changing its level, tape tricks included.
+An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (OS 1.7.3): choose where the input screen's **OUT-IN** source takes its sound, and resample the tape onto itself: at the same level, over the track that plays, tape tricks included.
 
 | Default | Another source |
 |---|---|
@@ -46,6 +46,8 @@ On a stock unit, the recording follows the playing head: hold `4` (break), `5` (
 
 On a stock unit, a take is added to what its track holds. With the pack, **a take from OUT-IN replaces it**, so you can resample a track onto itself.
 
+![A take over a full track: the red clip replaces the blue one](docs/images/take-over-track.png)
+
 - The track plays its old sound until the take ends, tape tricks included. Then it plays the take.
 - In a loop, each pass replaces the one before.
 - Where the take starts or stops in the middle of a sound, 3 ms blend the two.
@@ -64,7 +66,7 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 6, 28 December 2026. Tested in the [op1emu](https://github.com/atticusmas/op1emu) emulator, not yet on a real OP-1 Field.** Version 5, without the replacing takes, was tested on the unit.
+**Version 6, 28 December 2026. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
 
 Checked in the emulator:
 
