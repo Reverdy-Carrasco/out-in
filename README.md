@@ -53,6 +53,7 @@ On a stock unit, a take is added to what its track holds. With the pack, **a tak
 - Where the take starts or stops in the middle of a sound, 3 ms blend the two.
 - Undo brings the old sound back.
 - If [tape automation](https://github.com/LaP0573/open-field-packs) lets other packs set its levels, the track's level goes back to 100 over the take, which already holds the automation. Before and after, the levels stay as they were. Undo and redo follow. Version 15 does not allow it yet: there, the levels stay, and you clear them by hand.
+- A take belongs to the tape it started on. If you load another tape while it runs, the pack writes nothing on the new tape and leaves its levels alone.
 - The other inputs still add to the track, as stock. So does `REC` with the blue knob, the tape stopped.
 
 ## Install
@@ -67,10 +68,11 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 7, 28 December 2026. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
+**Version 8, 28 December 2026. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
 
 Checked in the emulator:
 
+- another tape loaded during a take: its sound and its levels stay as they were (checked in the emulator only);
 - tape to tape, record level at its top: the level is kept within 0.02 dB, from the four sources;
 - the EQ does not change a MIXER take, and the master does not change an FX take;
 - drum sampler: the four sources record at the stock level;

@@ -61,3 +61,7 @@ The pack asks the base for 1.31 MiB of working memory. Without it, or on tracks 
 ## Tape automation's levels (version 7)
 
 The take holds the levels the track was played with. `levels.cpp` reads the track's marks from tape automation, sets level 100 over the stretches the take has touched, and hands the list back through `op1f_tape_auto_set`, which we propose to tape automation. Without that name, nothing is done. A change under way at the take's end goes on along the same line, in pieces of a quarter beat or more. The marks from before the last eight takes are kept, and follow the unit's undo and redo.
+
+## A tape loaded during a take (version 8)
+
+Each take keeps the number of the tape it started on (`0x848cfcec`). When another tape is loaded before the take is fully written, `over.cpp` drops the rest instead of writing it there: up to version 7 one piece of 16,384 frames of the take, about a third of a second, went onto the new tape. `levels.cpp` leaves the new tape's marks alone, and forgets the takes kept for the undo, as the unit forgets its own undo at a load. The clip the firmware lays on the new tape is the firmware's own, with or without this pack.

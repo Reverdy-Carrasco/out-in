@@ -8,6 +8,9 @@
 // The unit's undo knows nothing of the marks. We keep those from before the last takes and give them back when the take
 // is undone, and take them again when it is redone, unless they were changed since.
 //
+// All this holds for the tape the take started on. Once another tape is loaded, its marks are left alone, and the takes
+// kept for the undo are forgotten: the unit forgets its own undo at every load.
+//
 // All here runs on the display thread, once a frame. It needs tape automation 16 or later; without it nothing is done.
 
 #include "build_r6e_card.h"
@@ -37,6 +40,7 @@ typedef char room_is_what_is_given[sizeof(Room) <= LEVELS_ROOM ? 1 : -1];
 static Room* room;
 static u32 newest;                                          // the last take's place among `takes`
 static i32 record = -1;
+static i32 tape = -1;                                       // the one `takes` are of
 
 void levels_room(void* memory) { room = (Room*)memory; }
 
@@ -249,8 +253,19 @@ void levels_frame() {
         while (over_done() != 0) over_done_with();
         return;
     }
+    const i32 here = TAPE;
+    if (here != tape) {
+        for (u32 k = 0; k < PAST; k++) room->takes[k].used = false;
+        tape = here;
+        record = SNAPSHOT;
+    }
+    if (here < 0) return;                                   // a tape is being loaded
     const OverDone* const done = over_done();
     if (done != 0) {
+        if (done->tape != here) {
+            over_done_with();
+            return;
+        }
         record = SNAPSHOT;
         if (level_out(*done)) over_done_with();
         return;

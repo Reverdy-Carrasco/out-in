@@ -11,6 +11,9 @@
 // last frames are written, and the track is loaded again: it plays the take from then on. One undo brings the old
 // sound back, as for any recording.
 //
+// A take belongs to the tape it started on. When another tape is loaded before all of it is written, the rest is
+// dropped: nothing of it goes onto the tape just loaded.
+//
 // Where a take begins or ends in the middle of a sound, 128 frames (3 ms) go from the one to the other. On silence the
 // first and the last frame stand as they are.
 
@@ -24,7 +27,7 @@ enum { DONE = 4, TICK_BITS = 9 };
 enum { FADE_BITS = 7, FADE = 1 << FADE_BITS };
 
 struct Frame { i32 left, right; };
-struct Run { u32 at; i32 place; u32 take; i32 track; };     // from queue position `at`, tape frame `place` and on
+struct Run { u32 at; i32 place; u32 take; i32 track, tape; };   // from queue position `at`, tape frame `place` and on
 struct Room {                                               // the pack's working memory
     Frame work[CHUNK];                                      // the piece of the tape being written
     Frame queue[QUEUE];
@@ -60,14 +63,14 @@ static Room* volatile room;
 
 // The audio thread's.
 static volatile u32 put, runs_put, take;
-static i32 next_place, track;
+static i32 next_place, track, tape;                         // tape: the one the take started on
 static volatile u32 lost;
 
 // The tape service's.
 static volatile u32 got, run_got;                           // run_got: runs begun
 static bool open;                                           // a take is being written
 static u32 open_take, frames_in;
-static i32 open_track, chunk = -1, low, high;
+static i32 open_track, open_tape, chunk = -1, low, high;
 static bool changed, fades_in, fades_out, notes;
 static volatile u32 failed;
 
@@ -87,6 +90,7 @@ u32 over_failed() { return failed; }
 void over_begin() {
     track = TRACK;
     if (room == 0 || (u32)track >= 4) return;
+    tape = TAPE;
     take = take + 1;
     next_place = -1;
     op1f_oi_over = 1;
@@ -123,6 +127,7 @@ extern "C" void op1f_oi_keep(i32 left, i32 right, i32 place) {
         run.place = place;
         run.take = take;
         run.track = track;
+        run.tape = tape;
         runs_put = n + 1;
     }
     next_place = place + 1;
@@ -151,6 +156,7 @@ static void open_take_of(Room* r, const Run& run) {
     open = true;
     open_take = run.take;
     open_track = run.track;
+    open_tape = run.tape;
     frames_in = 0;
     fades_in = fades_out = changed = false;
     chunk = -1;
@@ -161,6 +167,7 @@ static void open_take_of(Room* r, const Run& run) {
     notes = done_put - done_got < DONE;                     // else four takes wait already: this one's levels stay
     if (notes) {
         OverDone& done = r->done[done_put & (DONE - 1)];
+        done.tape = open_tape;
         done.track = open_track;
         done.before = levels_sum(r->before);
         for (u32 k = 0; k < OVER_TICKS / 32; k++) done.ticks[k] = 0;
@@ -179,6 +186,15 @@ static void close_take(Room* r) {
     open = false;
 }
 
+// Another tape stands in the unit: what is not written yet has no place there. The firmware has emptied its memory of
+// the tape at the load, so nothing is stale.
+static void drop_take() {
+    op1f_oi_before_track = -1;
+    changed = false;
+    chunk = -1;
+    open = false;
+}
+
 static bool sounds(const Room* r, i32 from) {
     for (i32 k = from; k < CHUNK && k < from + FADE; k++)
         if (r->work[k].left != 0 || r->work[k].right != 0) return true;
@@ -194,6 +210,8 @@ static i32 between(i32 old, i32 now, i32 part) {
 extern "C" void op1f_oi_serve(i32 all) {
     Room* const r = room;
     if (r == 0) return;
+    const i32 here = TAPE;                                  // no load begins or ends while the lock is held
+    if (open && open_tape != here) drop_take();
     for (bool loaded = false;;) {
         const bool runs = op1f_oi_over != 0;                // read in this order: the audio thread writes in the other
         const u32 latest = take;
@@ -208,10 +226,14 @@ extern "C" void op1f_oi_serve(i32 all) {
         while (n != runs_end && r->runs[n & (RUNS - 1)].at == at) n++;
         run_got = n;
         const Run run = r->runs[(n - 1) & (RUNS - 1)];
+        u32 stop = n != runs_end ? r->runs[n & (RUNS - 1)].at : end;
         if (open && run.take != open_take) close_take(r);
+        if (run.tape != here) {
+            got = stop;
+            continue;
+        }
         if (!open) open_take_of(r, run);
 
-        u32 stop = n != runs_end ? r->runs[n & (RUNS - 1)].at : end;
         const bool ended = !runs || latest != run.take;
         u32 last = end;                                     // the end of the take, once it is known
         if (ended) {
