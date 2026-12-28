@@ -56,4 +56,8 @@ The firmware adds a recording to the very memory the track is played from. For a
 - Until the take ends, that service loads the track from where its pieces stood before. The firmware keeps them for its undo.
 - At the end the rest is written and the track is loaded again.
 
-The pack asks the base for 1.25 MiB of working memory. Without it, or on tracks 5 to 8 of another pack, a take is added as stock.
+The pack asks the base for 1.31 MiB of working memory. Without it, or on tracks 5 to 8 of another pack, a take is added as stock.
+
+## Tape automation's levels (version 7)
+
+The take holds the levels the track was played with. `levels.cpp` reads the track's marks from tape automation, sets level 100 over the stretches the take has touched, and hands the list back through `op1f_tape_auto_set`, which tape automation offers from version 16. A change under way at the take's end goes on along the same line, in pieces of a quarter beat or more. The marks from before the last eight takes are kept, and follow the unit's undo and redo.

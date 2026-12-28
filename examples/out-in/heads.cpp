@@ -235,6 +235,7 @@ extern "C" void out_in_frame(const Op1fFrame* now) {
             given = true;
         }
     }
+    if (given) levels_frame();
     if (lost != over_lost() || failed != over_failed()) {
         lost = over_lost();
         failed = over_failed();

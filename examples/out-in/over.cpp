@@ -20,6 +20,7 @@ typedef unsigned short u16;
 
 enum { QUEUE = 1 << 17, RUNS = 1 << 12 };                   // frames (3 s), and unbroken stretches of them
 enum { CHUNK_BITS = 14, CHUNK = 1 << CHUNK_BITS, CHUNK_BYTES = CHUNK * 8, CHUNKS = 969 };
+enum { DONE = 4, TICK_BITS = 9 };
 enum { FADE_BITS = 7, FADE = 1 << FADE_BITS };
 
 struct Frame { i32 left, right; };
@@ -29,8 +30,10 @@ struct Room {                                               // the pack's workin
     Frame queue[QUEUE];
     Run runs[RUNS];
     u16 before[CHUNKS + 1];                                 // where the track's pieces stood before the take
+    OverDone done[DONE];                                    // takes written, for levels.cpp; the last one under way
+    u32 levels[LEVELS_ROOM / 4];
 };
-typedef char room_is_what_the_recipe_asks[sizeof(Room) <= 1310720 ? 1 : -1];
+typedef char room_is_what_the_recipe_asks[sizeof(Room) <= 1376256 ? 1 : -1];
 
 #define TRACK         (*(const volatile i32*)0x11905a08u)
 #define LOOP_IN       (*(const volatile i32*)0x84c62220u)   // frames
@@ -65,10 +68,19 @@ static volatile u32 got, run_got;                           // run_got: runs beg
 static bool open;                                           // a take is being written
 static u32 open_take, frames_in;
 static i32 open_track, chunk = -1, low, high;
-static bool changed, fades_in, fades_out;
+static bool changed, fades_in, fades_out, notes;
 static volatile u32 failed;
 
-void over_room(void* memory) { room = (Room*)memory; }
+static volatile u32 done_put, done_got;                     // takes written, and seen to by the frame function
+
+void over_room(void* memory) {
+    levels_room(((Room*)memory)->levels);
+    room = (Room*)memory;
+}
+
+const OverDone* over_done() { return done_got != done_put ? &room->done[done_got & (DONE - 1)] : 0; }
+void over_done_with() { done_got = done_got + 1; }
+
 u32 over_lost() { return lost; }
 u32 over_failed() { return failed; }
 
@@ -146,6 +158,13 @@ static void open_take_of(Room* r, const Run& run) {
     high = 0;
     for (i32 k = 0; k < CHUNKS; k++) r->before[k] = (u16)MAP_GET(open_track, k);
     op1f_oi_before = r->before;
+    notes = done_put - done_got < DONE;                     // else four takes wait already: this one's levels stay
+    if (notes) {
+        OverDone& done = r->done[done_put & (DONE - 1)];
+        done.track = open_track;
+        done.before = levels_sum(r->before);
+        for (u32 k = 0; k < OVER_TICKS / 32; k++) done.ticks[k] = 0;
+    }
     op1f_oi_before_track = open_track;
 }
 
@@ -155,6 +174,7 @@ static void close_take(Room* r) {
     if (high > low) {
         CHUNKS_STALE(low, high);
         EDGES_STALE(low, high, LOOP_IN, LOOP_OUT, 1u << open_track);
+        if (notes) done_put = done_put + 1;
     }
     open = false;
 }
@@ -238,6 +258,9 @@ extern "C" void op1f_oi_serve(i32 all) {
             if (frames_in < FADE) frames_in++;
         }
         changed = true;
+        if (notes && count > 0)
+            for (i32 k = place >> TICK_BITS; k <= (place + count - 1) >> TICK_BITS; k++)
+                r->done[done_put & (DONE - 1)].ticks[k >> 5] |= 1u << (k & 31);
         if (place < low) low = place;
         if (place + count > high) high = place + count;
         got = at + count;

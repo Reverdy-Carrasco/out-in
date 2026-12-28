@@ -13,3 +13,19 @@ void over_end();
 void over_room(void* memory);
 u32 over_lost();
 u32 over_failed();
+
+// The takes written and not seen to yet, for the frame function: the oldest, or 0; and done with it.
+enum { OVER_TICKS = 31040 };                                // stretches of 512 frames, a little over a tape's length
+struct OverDone {
+    i32 track;
+    u32 before;                                             // levels_sum of the track's map before the take
+    u32 ticks[OVER_TICKS / 32];                             // the stretches the take has touched
+};
+const OverDone* over_done();
+void over_done_with();
+
+// levels.cpp: tape automation's levels after a take. Its memory, and once a frame.
+enum { LEVELS_ROOM = 53248 };
+void levels_room(void* memory);
+void levels_frame();
+u32 levels_sum(const volatile unsigned short* pieces);
