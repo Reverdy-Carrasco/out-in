@@ -29,7 +29,7 @@ With OUT-IN, a take replaces what its track holds. The track plays its old sound
 
 ![A take over a full track: the red clip replaces the blue one](docs/images/take-over-track.png)
 
-Undo brings the old sound back. With tape automation 16 or later, the track's level goes back to 100 over the take. The other inputs still add to the track.
+Undo brings the old sound back. If the track has levels from tape automation 15, they stay over the take: set them back to 100 yourself. A later version may let this pack do it. The other inputs still add to the track.
 
 ## Tape tricks
 

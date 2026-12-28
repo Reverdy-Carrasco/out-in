@@ -52,7 +52,7 @@ On a stock unit, a take is added to what its track holds. With the pack, **a tak
 - In a loop, each pass replaces the one before.
 - Where the take starts or stops in the middle of a sound, 3 ms blend the two.
 - Undo brings the old sound back.
-- With tape automation 16 or later, the track's level goes back to 100 over the take, which already holds the automation. Before and after, the levels stay as they were. Undo and redo follow.
+- If [tape automation](https://github.com/LaP0573/open-field-packs) lets other packs set its levels, the track's level goes back to 100 over the take, which already holds the automation. Before and after, the levels stay as they were. Undo and redo follow. Version 15 does not allow it yet: there, the levels stay, and you clear them by hand.
 - The other inputs still add to the track, as stock. So does `REC` with the blue knob, the tape stopped.
 
 ## Install

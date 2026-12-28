@@ -1,5 +1,5 @@
 {"changes": [
-  {"version": 7, "date": "2026-12-28", "items": ["With tape automation 16 or later, the track's level goes back to 100 over a take from OUT-IN."]},
+  {"version": 7, "date": "2026-12-28", "items": ["Ready for tape automation: once it lets other packs set its levels, the track's level goes back to 100 over a take from OUT-IN."]},
   {"version": 6, "date": "2026-12-28", "items": ["A take from OUT-IN replaces what its track holds, which plays on until the take ends."]},
   {"version": 5, "date": "2026-12-28", "items": ["While you record, the blue knob is as gentle as in playback."]},
   {"version": 4, "date": "2026-12-27", "items": ["A take goes straight on, whatever moves the head: the tape resumes after a trick as it does without a take.", "The blue knob is recorded as you hear it too."]},
