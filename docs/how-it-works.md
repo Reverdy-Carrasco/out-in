@@ -12,6 +12,10 @@ Source: `out-in.cpp`, `heads.cpp`, `taps.s`.
 | `0x11a031f0`, `0x11a031f8` | The OUT-IN source: copies the output for MASTER, then hands the copy to the firmware |
 | `0x11a07aa4` | The recording stage: lends it a head of its own while a trick is held |
 | `0x8c0c2e66` | The blue knob on the tape: as gentle in a take as in playback |
+| `0x11a07ef4` | The recording stage asks for a piece of the tape in memory: a take from OUT-IN gets one of the pack's |
+| `0x11a07d5c` | The recording stage's loop, one frame: a take from OUT-IN puts it into the queue |
+| `0x8f01f6f8` | The tape's service: writes the queue over the track |
+| `0x8fc21c14` | The tape's read: loads the track from where it lay before the take |
 | `0x8d516fc8`, `0x8d516fd4` | The input screen's level for OUT-IN |
 | `0x8d5170c4`, `0x8d5170d0` | The input screen's held peak for OUT-IN |
 
