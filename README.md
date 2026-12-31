@@ -68,7 +68,7 @@ If the unit does not start, hold `Help` at boot to disable all packs, then delet
 
 ## State
 
-**Version 8, 28 December 2026. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
+**Version 9, 31 December 2026. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
 
 Checked in the emulator:
 
@@ -81,6 +81,7 @@ Checked in the emulator:
 - the blue knob: the same speed in a take as in playback;
 - a take over a full track, with the same tricks, in a loop and at the unit's own timing: it matches the unit's output, and the track plays its old sound meanwhile;
 - undo after such a take: the old sound is back, bit for bit;
+- a trip to the scratch of [scratch tape](https://github.com/LaP0573/open-field-packs) and back, then undo or redo: the sound and the levels follow;
 - another input still leaves what the track holds;
 - running alongside master mod, tape operations, tape tricks, radio settings, loopback, sidechain, 8 tracks and mictrig, also at the unit's own timing.
 

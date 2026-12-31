@@ -36,7 +36,7 @@ struct Room {                                               // the pack's workin
     OverDone done[DONE];                                    // takes written, for levels.cpp; the last one under way
     u32 levels[LEVELS_ROOM / 4];
 };
-typedef char room_is_what_the_recipe_asks[sizeof(Room) <= 1376256 ? 1 : -1];
+typedef char room_is_what_the_recipe_asks[sizeof(Room) <= 1394688 ? 1 : -1];
 
 #define TRACK         (*(const volatile i32*)0x11905a08u)
 #define LOOP_IN       (*(const volatile i32*)0x84c62220u)   // frames
@@ -152,6 +152,12 @@ static void load_work(Room* r, i32 which) {
     op1f_oi_before_track = before;
 }
 
+static u32 map_sum(i32 of) {
+    static u16 pieces[CHUNKS];
+    for (i32 k = 0; k < CHUNKS; k++) pieces[k] = (u16)MAP_GET(of, k);
+    return levels_sum(pieces);
+}
+
 static void open_take_of(Room* r, const Run& run) {
     open = true;
     open_take = run.take;
@@ -181,7 +187,10 @@ static void close_take(Room* r) {
     if (high > low) {
         CHUNKS_STALE(low, high);
         EDGES_STALE(low, high, LOOP_IN, LOOP_OUT, 1u << open_track);
-        if (notes) done_put = done_put + 1;
+        if (notes) {
+            r->done[done_put & (DONE - 1)].after = map_sum(open_track);
+            done_put = done_put + 1;
+        }
     }
     open = false;
 }

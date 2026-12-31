@@ -8,8 +8,9 @@
 // The unit's undo knows nothing of the marks. We keep those from before the last takes and give them back when the take
 // is undone, and take them again when it is redone, unless they were changed since.
 //
-// All this holds for the tape the take started on. Once another tape is loaded, its marks are left alone, and the takes
-// kept for the undo are forgotten: the unit forgets its own undo at every load.
+// Each take is kept together with its tape, and used only while that tape is the one loaded. The unit forgets its undo at
+// a load, but the base can keep it for a pack (scratch tape: to the draft and back), so a load does not forget the takes.
+// A step of the undo is a take's only when it goes between the very pieces its track held before the take and with it.
 //
 // All here runs on the display thread, once a frame. It needs tape automation 16 or later; without it nothing is done.
 
@@ -22,7 +23,7 @@ typedef Op1fTapeAutoMark Mark;
 
 enum { TICK_BITS = 9, TICK = 1 << TICK_BITS };              // a mark stands on a multiple of 512 frames
 enum { MARKS = 128, TRACK_ALONE = 100 };                    // the most a tape holds; the track as recorded
-enum { PAST = 8, CHUNKS = 969 };
+enum { PAST = 16, CHUNKS = 969 };
 
 #define SNAPSHOT      (*(const volatile i32*)0x848cff90u)   // the unit's undo: the record in use, 0 to 7
 #define MAP_OF(record, track) ((const volatile u16*)(0x84c68d88u + (u32)(record) * 22160u + (u32)(track) * 1938u))
@@ -30,7 +31,7 @@ enum { PAST = 8, CHUNKS = 969 };
 struct List { u32 count; Mark marks[MARKS]; };
 struct Take {                                               // one take's marks, before and with it
     u32 before, after;                                      // what its track held then, as a sum of the pieces' places
-    i32 track;
+    i32 tape, track;
     bool used, undone, applied;                             // applied: the marks stand as `undone` says
     List old, now;
 };
@@ -40,7 +41,7 @@ typedef char room_is_what_is_given[sizeof(Room) <= LEVELS_ROOM ? 1 : -1];
 static Room* room;
 static u32 newest;                                          // the last take's place among `takes`
 static i32 record = -1;
-static i32 tape = -1;                                       // the one `takes` are of
+static i32 tape = -1;                                       // the one `record` is of
 
 void levels_room(void* memory) { room = (Room*)memory; }
 
@@ -192,7 +193,8 @@ static i32 level_out(const OverDone& done) {
         read(done.track, take->now);
         copy_list(take->old, room->list);
         take->before = done.before;
-        take->after = 0;
+        take->after = done.after;
+        take->tape = done.tape;
         take->track = done.track;
         take->undone = false;
         take->applied = take->used = true;
@@ -205,17 +207,16 @@ static i32 level_out(const OverDone& done) {
 }
 
 // One step of the unit's undo or redo: which take went or came back?
-static void follow_undo() {
+static void follow_undo(i32 loaded) {
     const i32 now = SNAPSHOT, was = record;
     record = now;
     if (was < 0 || (now != was - 1 && now != was + 1)) return;
     for (u32 k = 0; k < PAST; k++) {
         Take& take = room->takes[(newest - k) & (PAST - 1)];
-        if (!take.used) continue;
+        if (!take.used || take.tape != loaded) continue;
         const u32 here = levels_sum(MAP_OF(now, take.track)), there = levels_sum(MAP_OF(was, take.track));
         if (here == there) continue;
-        if (now < was && !take.undone && here == take.before) {
-            take.after = there;
+        if (now < was && !take.undone && there == take.after && here == take.before) {
             take.undone = true;
         } else if (now > was && take.undone && there == take.before && here == take.after) {
             take.undone = false;
@@ -229,11 +230,11 @@ static void follow_undo() {
 
 // The marks that go with an undo or a redo, the takes in the order they went or came. Tape automation says "not now"
 // as long as the tape key is held, which it is for an undo.
-static void give_back() {
+static void give_back(i32 loaded) {
     for (i32 redo = 0; redo < 2; redo++) {
         for (u32 k = 0; k < PAST; k++) {
             Take& take = room->takes[(redo ? newest + 1 + k : newest - k) & (PAST - 1)];
-            if (!take.used || take.applied || take.undone == (redo != 0)) continue;
+            if (!take.used || take.tape != loaded || take.applied || take.undone == (redo != 0)) continue;
             const List &want = take.undone ? take.old : take.now, &stands = take.undone ? take.now : take.old;
             read(take.track, room->list);
             if (!same(room->list, stands)) {                // changed since: left as they are
@@ -255,7 +256,6 @@ void levels_frame() {
     }
     const i32 here = TAPE;
     if (here != tape) {
-        for (u32 k = 0; k < PAST; k++) room->takes[k].used = false;
         tape = here;
         record = SNAPSHOT;
     }
@@ -270,6 +270,6 @@ void levels_frame() {
         if (level_out(*done)) over_done_with();
         return;
     }
-    if (SNAPSHOT != record) follow_undo();
-    give_back();
+    if (SNAPSHOT != record) follow_undo(here);
+    give_back(here);
 }

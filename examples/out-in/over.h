@@ -22,13 +22,14 @@ struct OverDone {
     i32 tape;                                               // the one the take started on
     i32 track;
     u32 before;                                             // levels_sum of the track's map before the take
+    u32 after;                                              // and with it
     u32 ticks[OVER_TICKS / 32];                             // the stretches the take has touched
 };
 const OverDone* over_done();
 void over_done_with();
 
 // levels.cpp: tape automation's levels after a take. Its memory, and once a frame.
-enum { LEVELS_ROOM = 53248 };
+enum { LEVELS_ROOM = 71680 };
 void levels_room(void* memory);
 void levels_frame();
 u32 levels_sum(const volatile unsigned short* pieces);
