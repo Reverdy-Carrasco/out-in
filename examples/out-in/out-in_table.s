@@ -25,6 +25,8 @@ op1f_boot_table:
     .long 0x00080013, 0x11a07d5c, op1f_oi_frame, 0x2a3beb4e, op1f_oi_frame_room    /* For a take from OUT-IN, keeps the frame aside; else goes on through a trampoline. */
     .long 0x00000012, 0x8f01f6f8, op1f_oi_service, 0x5e5135c6, 0    /* Writes the frames kept aside over the track, then makes the loads. */
     .long 0x00000012, 0x8fc21c14, op1f_oi_where, 0x837565a6, 0    /* During a take from OUT-IN, answers where the track's piece lay before it, then makes the load. */
+    .long 0x00000014, 0x8c0d2118, op1f_oi_ochre, 0x08798ff2, 0    /* On OUT-IN, chooses the source; else goes on as the firmware does. */
+    .long 0x00000012, 0x8fc5f448, op1f_oi_drawn, 0xb69a4739, 0    /* Makes the call, then writes the source over OUT-IN. */
 .size op1f_boot_table, .-op1f_boot_table
 .global op1f_boot_table_end
 .type op1f_boot_table_end, STT_OBJECT

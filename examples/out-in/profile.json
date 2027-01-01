@@ -5,7 +5,7 @@
  "firmware_version": "1.7.3+0",
  "cpu": "bf703",
  "about": [
-  "The fifteen places out-in changes. No byte of the firmware stands in this file."
+  "The seventeen places out-in changes. No byte of the firmware stands in this file."
  ],
  "stock_sha256": "d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec",
  "stock_bytes": 2079016,
@@ -116,6 +116,20 @@
    "sum": "0x837565a6",
    "group": "out-in",
    "name": "The tape's read: just after it asked where a piece lies."
+  },
+  {
+   "address": "0x8c0d2118",
+   "length": 8,
+   "sum": "0x08798ff2",
+   "group": "out-in",
+   "name": "The input screen's ochre knob: the test for the USB input, the last one."
+  },
+  {
+   "address": "0x8fc5f448",
+   "length": 8,
+   "sum": "0xb69a4739",
+   "group": "out-in",
+   "name": "The input screen's draw: the call that draws its picture."
   }
  ],
  "image": [],
@@ -218,6 +232,18 @@
      "form": "call",
      "target": "op1f_oi_where",
      "does": "During a take from OUT-IN, answers where the track's piece lay before it, then makes the load."
+    },
+    {
+     "address": "0x8c0d2118",
+     "form": "jump",
+     "target": "op1f_oi_ochre",
+     "does": "On OUT-IN, chooses the source; else goes on as the firmware does."
+    },
+    {
+     "address": "0x8fc5f448",
+     "form": "call",
+     "target": "op1f_oi_drawn",
+     "does": "Makes the call, then writes the source over OUT-IN."
     }
    ]
   }

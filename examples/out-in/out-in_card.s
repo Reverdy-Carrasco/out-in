@@ -21,54 +21,35 @@ op1f_card_out_in_level:
 .global op1f_card_out_in
 .type op1f_card_out_in, STT_OBJECT
 op1f_card_out_in:
-    .long 0x44524143, 64, 6, 9
+    .long 0x44524143, 64, 6, 10
     .ascii "out-in"
     .fill 10, 1, 0
     .long out_in_frame
     .long 0
     .long 0
     .long 0
-    .long 0
-    .long 0
+    .long op1f_card_out_in_folders
+    .long 1
     .long op1f_card_out_in_asks
-    .long 2
+    .long 1
 .size op1f_card_out_in, .-op1f_card_out_in
+.global op1f_card_out_in_folders
+.type op1f_card_out_in_folders, STT_OBJECT
+op1f_card_out_in_folders:
+    .ascii "out-in"
+    .fill 10, 1, 0
+    .ascii "out-in"
+    .fill 10, 1, 0
+    .long 0
+.size op1f_card_out_in_folders, .-op1f_card_out_in_folders
 .global op1f_card_out_in_asks
 .type op1f_card_out_in_asks, STT_OBJECT
 op1f_card_out_in_asks:
-    .long 10, 708, op1f_card_out_in_ask_0
-    .long 4, 36, op1f_card_out_in_ask_1
+    .long 4, 36, op1f_card_out_in_ask_0
 .size op1f_card_out_in_asks, .-op1f_card_out_in_asks
 .global op1f_card_out_in_ask_0
 .type op1f_card_out_in_ask_0, STT_OBJECT
 op1f_card_out_in_ask_0:
-    .long 708
-    .ascii "out-in"
-    .fill 10, 1, 0
-    .long 0
-    .long 0
-    .long 0
-    .long 1
-    .ascii "SOURCE"
-    .fill 10, 1, 0
-    .long 197633
-    .ascii "MIXER"
-    .fill 3, 1, 0
-    .ascii "EQ"
-    .fill 6, 1, 0
-    .ascii "FX"
-    .fill 6, 1, 0
-    .ascii "MASTER"
-    .fill 2, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 8, 1, 0
-    .fill 588, 1, 0
-.size op1f_card_out_in_ask_0, .-op1f_card_out_in_ask_0
-.global op1f_card_out_in_ask_1
-.type op1f_card_out_in_ask_1, STT_OBJECT
-op1f_card_out_in_ask_1:
     .long 36
     .ascii "out-in"
     .fill 10, 1, 0
@@ -76,4 +57,4 @@ op1f_card_out_in_ask_1:
     .long 0
     .long 1394688
     .long 32
-.size op1f_card_out_in_ask_1, .-op1f_card_out_in_ask_1
+.size op1f_card_out_in_ask_0, .-op1f_card_out_in_ask_0

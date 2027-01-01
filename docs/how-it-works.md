@@ -1,12 +1,12 @@
 # How it works
 
-The pack changes fifteen places of the firmware, eight bytes each. The loader checks each place before changing it. Addresses are for the stock `os.ldr` 1.7.3, SHA-256 `d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec`.
+The pack changes seventeen places of the firmware, eight bytes each. The loader checks each place before changing it. Addresses are for the stock `os.ldr` 1.7.3, SHA-256 `d134eb1ac7ad88e8370d988329cd5d7419f016005b1d269034f9cf7166fad0ec`.
 
-Source: `out-in.cpp`, `heads.cpp`, `taps.s`.
+Source: `out-in.cpp`, `page.cpp`, `heads.cpp`, `over.cpp`, `levels.cpp`, `taps.s`.
 
 | Address | What the pack does there |
 |---|---|
-| `0x11a02d76` | Before the EQ: reads the setting, copies the block for MIXER |
+| `0x11a02d76` | Before the EQ: reads the source, copies the block for MIXER |
 | `0x11a02d92` | After the EQ: copies the block for EQ |
 | `0x11a030b4` | Before the master: copies the block for FX, sets the level and measures it |
 | `0x11a031f0`, `0x11a031f8` | The OUT-IN source: copies the output for MASTER, then hands the copy to the firmware |
@@ -18,6 +18,8 @@ Source: `out-in.cpp`, `heads.cpp`, `taps.s`.
 | `0x8fc21c14` | The tape's read: loads the track from where it lay before the take |
 | `0x8d516fc8`, `0x8d516fd4` | The input screen's level for OUT-IN |
 | `0x8d5170c4`, `0x8d5170d0` | The input screen's held peak for OUT-IN |
+| `0x8c0d2118` | The input screen's ochre knob: on OUT-IN, chooses the source |
+| `0x8fc5f448` | The input screen's draw: writes the source over OUT-IN |
 
 Once per block of 64 frames, the firmware mixes the tape and the instrument into two sums (`0x119027a0` left, `0x119028a0` right). The EQ and the effect work on them in place, then the master writes the output elsewhere (`0x119029a0`, `0x11902aa0`). With OUT-IN, the firmware copies that output to where the instrument usually arrives, and records it from there. The pack gives it a copy taken earlier instead. The output, the album and the USB sound still read the firmware's own output.
 
@@ -69,3 +71,11 @@ Each take keeps the number of the tape it started on (`0x848cfcec`). When anothe
 ## Undo after a trip to another tape (version 9)
 
 The unit forgets its undo when a tape is loaded, but the base can keep it for a pack: scratch tape does, on the way to the scratch and back. Version 8 forgot its takes at every load, so the undo brought the sound back and not the levels. Now each take is kept together with its tape, and used only while that tape is loaded. A step of the undo counts as a take's only when it goes between the very pieces of storage the track held before the take and with it.
+
+## The source on the input screen (version 10)
+
+On the radio, the ochre knob sets the frequency; on OUT-IN the firmware does nothing with it. `page.cpp` uses it there, with as many detents for a step as the blue knob has for the inputs.
+
+The word is a label made by the firmware's own function, with the size and the centre of the name OUT-IN, 16 pixels higher, in the unit's ochre (`0x84c96ae0`), which the radio's frequency takes too. It is drawn after the screen, and follows OUT-IN when the firmware or another pack moves it. The screen's picture is not changed.
+
+The choice is one word in `user/pf/out-in/source`, written a second and a half after the last turn.

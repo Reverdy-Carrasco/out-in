@@ -20,6 +20,7 @@
 
 #include "build_r6e_card.h"
 #include "over.h"
+#include "page.h"
 
 typedef unsigned char u8;
 typedef short i16;
@@ -229,7 +230,7 @@ extern "C" void out_in_frame(const Op1fFrame* now) {
     static bool joined, given;
     static u32 lost, failed;
     if (!given) {
-        void* const memory = op1f_memory(&op1f_card_out_in, 1);
+        void* const memory = op1f_memory(&op1f_card_out_in, 0);
         if (memory != 0) {
             over_room(memory);
             given = true;
@@ -242,5 +243,5 @@ extern "C" void out_in_frame(const Op1fFrame* now) {
         op1f_log(2, "out-in", 1, "%u frames of a take lost, %u writes failed", lost, failed);
     }
     if (!joined && &op1f_tape_gain_join != 0) joined = op1f_tape_gain_join(&op1f_card_out_in, leave_out_the_take) != 0;
-    (void)now;
+    page_frame(now->ms);
 }

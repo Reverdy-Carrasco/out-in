@@ -161,6 +161,49 @@ op1f_oi_where:
     RTS;
 .size op1f_oi_where, .-op1f_oi_where
 
+/* The input screen's knobs, the ochre one (R4 the screen's controller, R6 the turn, R0 the input). On the USB input the
+ * firmware goes on; on OUT-IN, where it does nothing, the knob chooses the source. */
+.global op1f_oi_ochre
+.type op1f_oi_ochre, STT_FUNC
+op1f_oi_ochre:
+    CC = R0 == 3;
+    IF !CC JUMP .Lochre_other;
+    R0 = 0x88 (X);
+    P1.H = 0x8c0d;
+    P1.L = 0x2120;
+    JUMP (P1);
+.Lochre_other:
+    R1 = 4;
+    CC = R0 == R1;
+    IF !CC JUMP .Lochre_done;
+    R0 = R4;
+    R0 += 8;
+    R1 = R6;
+    CALL op1f_oi_turn;
+.Lochre_done:
+    P1.H = 0x8c0d;
+    P1.L = 0x200c;
+    JUMP (P1);
+.size op1f_oi_ochre, .-op1f_oi_ochre
+
+/* The input screen's draw: the firmware's call, then our line, then the load that stood here. FP is the firmware's. */
+.global op1f_oi_drawn
+.type op1f_oi_drawn, STT_FUNC
+op1f_oi_drawn:
+    [--SP] = RETS;
+    SP += -12;
+    R0 = [FP + 16];
+    P1.H = 0x8fc2;
+    P1.L = 0x5778;
+    CALL (P1);
+    R0 = [FP + 16];
+    CALL op1f_oi_page;
+    SP += 12;
+    RETS = [SP++];
+    R3 = [FP + 12];
+    RTS;
+.size op1f_oi_drawn, .-op1f_oi_drawn
+
 /* The way into the firmware's recording stage: its first instructions, which the loader copies here, and a jump. */
 .section .bss
 .balign 8

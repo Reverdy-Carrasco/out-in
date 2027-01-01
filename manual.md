@@ -2,13 +2,13 @@
 
 Choose what OUT-IN records, and resample the tape onto itself: at the same level, over the track that plays, tape tricks included.
 
-![The setting: SOURCE on MIXER](docs/images/menu-mixer.png)
+![The input screen on OUT-IN, MIXER over its name](docs/images/input-mixer.png)
 
 ## Choose the source
 
-`shift` + `COM` then `T1`
+`shift` + `input` then turn `blue` to OUT-IN
 
-Pick PACKS, then OUT-IN, and turn `red`. Your choice is kept after a restart.
+Turn `ochre`. The source shows over OUT-IN, and is kept after a restart.
 
 - **MIXER**: the mix before the EQ.
 - **EQ**: after the EQ, before the effect.

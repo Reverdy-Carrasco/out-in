@@ -1,6 +1,6 @@
 // out-in (OP-1 Field, OS 1.7.3): the input screen's OUT-IN source, taken where you choose and at the right level.
 //
-// The setting SOURCE:
+// The source, chosen on the input screen (page.cpp):
 //   MIXER    the tracks and the instrument, mixed, before the EQ
 //   EQ       after the EQ, before the master effect
 //   FX       after the master effect, before the master
@@ -19,11 +19,11 @@
 // The input screen's level for OUT-IN is the master's; here it follows what is recorded, so that TRIG stays right.
 
 #include "build_r6e_card.h"
+#include "page.h"
 
 typedef int i32;
 typedef unsigned int u32;
 
-enum { MIXER = 0, EQ = 1, FX = 2, MASTER = 3 };             // SOURCE's choices, in the menu's order
 enum { FRAMES = 64, HOLD = 689 };                           // a held peak stays about a second, as the master's
 enum { OUT_IN = 1 };                                        // the input switch: on, with the OUT-IN source
 // The gains in parts of 2^31. The first three are what is added to 1.
@@ -44,8 +44,6 @@ typedef i32 (*LevelFn)();
 #define STOCK_LEVEL_RIGHT  ((LevelFn)0x8fc9fb30u)
 #define STOCK_HELD_LEFT    ((LevelFn)0x8fc9fb1cu)
 #define STOCK_HELD_RIGHT   ((LevelFn)0x8fc9fb08u)
-
-extern "C" const Op1fCard op1f_card_out_in OP1F_NAMED("op1f_card_out_in");
 
 // The OUT-IN block; the two stubs in taps.s hand it to the firmware.
 extern "C" {
@@ -102,7 +100,7 @@ static i32 peak(const volatile i32* from) {
 // Before the EQ.
 extern "C" void* oi_mixer() asm("op1f_oi_mixer");
 extern "C" void* oi_mixer() {
-    const i32 chosen = op1f_option(&op1f_card_out_in, 0);
+    const i32 chosen = page_source();
     source = chosen >= MIXER && chosen < MASTER ? chosen : MASTER;
     sampling = SAMPLER != 0;
     if (source == MIXER) keep(SUM_LEFT, SUM_RIGHT);

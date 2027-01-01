@@ -4,15 +4,17 @@ An [open-field](https://github.com/LaP0573/open-field) pack for the OP-1 Field (
 
 | Default | Another source |
 |---|---|
-| ![OUT-IN menu by default: SOURCE on MASTER](docs/images/menu-default.png) | ![OUT-IN menu: SOURCE on MIXER](docs/images/menu-mixer.png) |
+| ![The input screen on OUT-IN, MASTER over its name](docs/images/input-out-in.png) | ![The input screen on OUT-IN, MIXER over its name](docs/images/input-mixer.png) |
 
 *Captured in the op1emu emulator.*
 
 ## Setting
 
-SHIFT + COM, then T1, PACKS, OUT-IN. The setting is kept after a restart.
+Open the input screen (`shift` + `input`, from the tape, the synth or the drum) and turn the blue knob to OUT-IN. The source shows over its name: turn the **ochre** knob to change it. It is kept after a restart.
 
-| SOURCE | What OUT-IN records |
+Up to version 9, the setting was a menu under PACKS. That menu is gone, and its choice is not carried over: the source starts on MASTER.
+
+| Source | What OUT-IN records |
 |---|---|
 | **MIXER** | The tracks and the instrument, mixed, before the EQ |
 | **EQ** | After the EQ, before the effect |
@@ -62,16 +64,18 @@ The pack needs open-field's base 41 or later (`base.pack`).
 
 1. Remove `resampling.pack` if you have it: it is the first version of this pack.
 2. Copy [`out/out-in.pack`](out/out-in.pack) into `user/pk/`.
-3. Restart the unit, then choose the setting.
+3. Restart the unit, then choose the source on the input screen.
 
 If the unit does not start, hold `Help` at boot to disable all packs, then delete the file.
 
 ## State
 
-**Version 9, 31 December 2026. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
+**Version 10, 2 January 2027. Tested on a real OP-1 Field**, and in the [op1emu](https://github.com/atticusmas/op1emu) emulator.
 
 Checked in the emulator:
 
+- the source on the input screen of the tape and of the drum sampler, kept after a restart; the take is the same as version 9's from each of the four sources;
+- the input screen with [loopback](https://github.com/seajaysec/loopback-op1f);
 - another tape loaded during a take: its sound and its levels stay as they were (the tape change was tried on the unit too, on a stretch without levels);
 - tape to tape, record level at its top: the level is kept within 0.02 dB, from the four sources;
 - the EQ does not change a MIXER take, and the master does not change an FX take;

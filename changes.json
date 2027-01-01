@@ -1,4 +1,5 @@
 {"changes": [
+  {"version": 10, "date": "2027-01-02", "items": ["Choose what OUT-IN records on the input screen itself: turn the ochre knob. MIXER, EQ, FX or MASTER shows over OUT-IN.", "The menu under PACKS is gone. The source starts on MASTER again after the update: choose yours once, it is kept."]},
   {"version": 9, "date": "2026-12-31", "items": ["With scratch tape: undo after a trip to the scratch and back also brings back the levels of tape automation."]},
   {"version": 8, "date": "2026-12-28", "items": ["Loading another tape while a take from OUT-IN runs leaves that tape's sound and its levels alone."]},
   {"version": 7, "date": "2026-12-28", "items": ["Ready for tape automation: once it lets other packs set its levels, the track's level goes back to 100 over a take from OUT-IN."]},
